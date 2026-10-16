@@ -6,7 +6,7 @@ public class ApplicationMetadata : Entity
 {
     public short TransactionalPassword { get; private set; }
     public string DeviceName { get; private set; }
-    public DateOnly CreatedAt { get; private set; }
+    public DateTime CreatedAt { get; private set; }
     public Client Client { get; private set; }
     public Guid ClientId { get; private set; }
 
@@ -16,7 +16,7 @@ public class ApplicationMetadata : Entity
     {
         TransactionalPassword = transactionalPassword;
         DeviceName = Environment.MachineName;
-        CreatedAt = DateOnly.FromDateTime(DateTime.UtcNow);
+        CreatedAt = DateTime.Now;
         Client = client;
         ClientId = client.Id;
     }

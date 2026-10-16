@@ -15,7 +15,7 @@ internal class ApplicationMetadataConfiguration : IEntityTypeConfiguration<Appli
         builder
             .Property(am => am.TransactionalPassword)
             .HasColumnType("smallint")
-            .HasMaxLength(6)
+            .HasPrecision(4, 4)
             .IsRequired();
         
         builder

@@ -5,7 +5,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace AccountOpening.API.Controllers
 {
-    [Route("api/[controller]")]
+    [Route("AccountOpening/[controller]")]
     [ApiController]
     public class ClientController : ControllerBase
     {
@@ -40,43 +40,6 @@ namespace AccountOpening.API.Controllers
                 registerClientContactsRequest.ClientId = clientId;
                 var response = await registeringClientContactsUseCase.TryExecuteAsync(registerClientContactsRequest);
                 
-                return Ok(response);
-            }
-            catch (Exception ex)
-            {
-                return BadRequest(ex.InnerException?.Message ?? ex.Message);
-            }
-        }
-    
-        [HttpGet("{clientId:guid}")]
-        [ProducesResponseType(200)]
-        [ProducesResponseType(400)]
-        public async Task<IActionResult> GetClientByIdAsync(
-            [FromServices] IUseCase<GetClientByIdRequestDto, GetClientByIdResponseDto> getClientByIdUseCase,
-            [FromRoute] Guid clientId)
-        {
-            try
-            {
-                var request = new GetClientByIdRequestDto { ClientId = clientId };
-                var response = await getClientByIdUseCase.TryExecuteAsync(request);
-            
-                return Ok(response);
-            }
-            catch (Exception ex)
-            {
-                return BadRequest(ex.InnerException?.Message ?? ex.Message);
-            }
-        }
-
-        [HttpGet]
-        [ProducesResponseType(200)]
-        [ProducesResponseType(400)]
-        public async Task<IActionResult> GetClients(
-            [FromServices] IUseCase<GetClientsRequestDto, GetClientsResponseDto> getClientsUseCase)
-        {
-            try
-            {
-                var response = await getClientsUseCase.TryExecuteAsync(new GetClientsRequestDto());
                 return Ok(response);
             }
             catch (Exception ex)
@@ -119,6 +82,43 @@ namespace AccountOpening.API.Controllers
                 registerApplicationMetadataRequest.ClientId = clientId;
                 var response = await registerApplicationMetadataUseCase.TryExecuteAsync(registerApplicationMetadataRequest);
                 
+                return Ok(response);
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(ex.InnerException?.Message ?? ex.Message);
+            }
+        }
+    
+        [HttpGet("{clientId:guid}")]
+        [ProducesResponseType(200)]
+        [ProducesResponseType(400)]
+        public async Task<IActionResult> GetClientByIdAsync(
+            [FromServices] IUseCase<GetClientByIdRequestDto, GetClientByIdResponseDto> getClientByIdUseCase,
+            [FromRoute] Guid clientId)
+        {
+            try
+            {
+                var request = new GetClientByIdRequestDto { ClientId = clientId };
+                var response = await getClientByIdUseCase.TryExecuteAsync(request);
+            
+                return Ok(response);
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(ex.InnerException?.Message ?? ex.Message);
+            }
+        }
+
+        [HttpGet]
+        [ProducesResponseType(200)]
+        [ProducesResponseType(400)]
+        public async Task<IActionResult> GetClients(
+            [FromServices] IUseCase<GetClientsRequestDto, GetClientsResponseDto> getClientsUseCase)
+        {
+            try
+            {
+                var response = await getClientsUseCase.TryExecuteAsync(new GetClientsRequestDto());
                 return Ok(response);
             }
             catch (Exception ex)

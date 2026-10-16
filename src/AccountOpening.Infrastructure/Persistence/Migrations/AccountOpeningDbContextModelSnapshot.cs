@@ -29,8 +29,8 @@ namespace AccountOpening.Infrastructure.Persistence.Migrations
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<string>("AccountNumber")
-                        .HasMaxLength(8)
-                        .HasColumnType("nvarchar(8)");
+                        .HasPrecision(8, 8)
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<int>("AccountStatus")
                         .HasColumnType("int");
@@ -129,7 +129,7 @@ namespace AccountOpening.Infrastructure.Persistence.Migrations
                     b.Property<Guid>("ClientId")
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<DateOnly>("CreatedAt")
+                    b.Property<DateTime>("CreatedAt")
                         .HasColumnType("date");
 
                     b.Property<string>("DeviceName")
@@ -137,7 +137,7 @@ namespace AccountOpening.Infrastructure.Persistence.Migrations
                         .HasColumnType("nvarchar(50)");
 
                     b.Property<short>("TransactionalPassword")
-                        .HasMaxLength(6)
+                        .HasPrecision(4, 4)
                         .HasColumnType("smallint");
 
                     b.HasKey("Id");

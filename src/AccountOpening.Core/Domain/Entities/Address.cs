@@ -5,6 +5,17 @@ namespace AccountOpening.Core.Domain.Entities
 {
     public class Address : Entity
     {
+        public string Street { get; private set; }
+        public string City { get; private set; }
+        public string State { get; private set; }
+        public string ZipCode { get; private set; }
+        public string Country { get; private set; }
+        public AddressType AddressType { get; private set; }
+        public Client Client { get; private set; }
+        public Guid ClientId { get; private set; }
+        public DateTime CreatedAt { get; private set; }
+        public DateTime UpdatedAt { get; private set; }
+        
         public Address() { }
         
         public Address(string city, string state, string zipCode, Client client)
@@ -17,18 +28,7 @@ namespace AccountOpening.Core.Domain.Entities
             AddressType = AddressType.Home;
             Client = client;
             ClientId = client.Id;
-            CreatedAt = DateTime.UtcNow;
+            CreatedAt = DateTime.Now;
         }
-        
-        public string Street { get; private set; }
-        public string City { get; private set; }
-        public string State { get; private set; }
-        public string ZipCode { get; private set; }
-        public string Country { get; private set; }
-        public AddressType AddressType { get; private set; }
-        public Client Client { get; private set; }
-        public Guid ClientId { get; private set; }
-        public DateTime CreatedAt { get; private set; }
-        public DateTime UpdatedAt { get; private set; }
     }
 }

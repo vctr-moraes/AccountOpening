@@ -14,7 +14,7 @@ public class AccountConfiguration : IEntityTypeConfiguration<Account>
         builder
             .Property(a => a.AccountNumber)
             .IsRequired(false)
-            .HasMaxLength(8);
+            .HasPrecision(8, 8);
         
         builder
             .Property(a => a.RequestedAt)
