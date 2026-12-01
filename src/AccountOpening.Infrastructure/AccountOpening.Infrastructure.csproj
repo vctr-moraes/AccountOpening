@@ -7,6 +7,9 @@
     </PropertyGroup>
 
     <ItemGroup>
+      <Folder Include="ExternalServices\" />
+      <Folder Include="Messaging\Consumers\" />
+      <Folder Include="Messaging\Publishers\" />
       <Folder Include="Persistence\Migrations\" />
     </ItemGroup>
 
