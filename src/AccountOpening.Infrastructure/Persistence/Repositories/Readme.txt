@@ -1,0 +1,1 @@
+﻿It is also considered a set of output adapters, as it accesses the external database infrastructure.

@@ -1,0 +1,1 @@
+﻿The Infrastructure project maintains a set of folders that aggregate different adapters, such as database access, queue management, email service, external APIs, among other possibilities.

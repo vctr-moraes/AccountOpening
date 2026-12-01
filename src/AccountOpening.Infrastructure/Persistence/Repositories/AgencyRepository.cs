@@ -5,7 +5,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace AccountOpening.Infrastructure.Persistence.Repositories;
 
-public class AgencyRepository : IAgencyRepository
+public sealed class AgencyRepository : IAgencyRepository
 {
     private readonly AccountOpeningDbContext _context;
 

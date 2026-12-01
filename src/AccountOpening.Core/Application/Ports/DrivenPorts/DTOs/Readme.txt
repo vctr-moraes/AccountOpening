@@ -1,0 +1,1 @@
+﻿It is possible to place DTO classes within the DrivenPorts folder, so that they serve the need for communication with the external environment.
